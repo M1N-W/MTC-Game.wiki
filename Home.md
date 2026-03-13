@@ -1,3 +1,4 @@
+### 🎮 MTC Game — Knowledge Base
 Welcome to MTC Game's central documentation hub.
 
 ## 📚 Quick Navigation
