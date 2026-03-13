@@ -1,6 +1,16 @@
-"File Header Documentation" หรือ "Module-level JSDoc" — โปรเจกต์นี้ใช้ style แบบ ASCII art table + section index ซึ่งออกแบบมาเพื่อ AI navigation โดยเฉพาะ (ให้ grep ได้จาก line number แทนการอ่านทั้งไฟล์)
-เป็น pattern ที่รวม 3 อย่างไว้ด้วยกัน:
-JSDoc block (/** ... */) — standard JS documentation format
-Table of Contents with line numbers — ให้ AI grep ได้ตรงจุดโดยไม่ต้องอ่านทั้งไฟล์
-Architecture notes + ⚠️ pitfall warnings — บอก cross-file dependency ที่ไม่เห็นจากโค้ดอย่างเดียว
-AI สามารถ grep -n "L\." แล้วเปิดตรง line ที่ต้องการได้เลย
+This project uses module-level JSDoc headers on every JS file, designed specifically for AI navigation.
+
+Each header combines three things:
+1. JSDoc block (/** ... */) — standard JS documentation
+2. Table of Contents with L.N line references — allows grep-based navigation without reading the full file
+3. Architecture notes + ⚠️ pitfall warnings — documents cross-file dependencies not visible from code alone
+
+To navigate: grep -n "L\." on any file to jump directly to the target line.
+
+When writing or updating a header:
+- Read the actual file first — never guess line numbers
+- List only ⚠️ pitfalls discovered from real sessions
+- Note load order dependencies and window.* exports
+- Output a targeted str_replace only — never rewrite the whole header unless the file structure changed substantially
+
+Maintenance rule: update a header only when the file itself changed (new class, moved function, new pitfall, integration point changed, line count shifted >20 lines). Do not re-scan headers proactively.
