@@ -5,7 +5,7 @@
 ### Q: ทำไม animation ผิด?
 A: Check 3 files:
 1. PlayerRenderer.js → _getLimbParams()
-2. PlayerRenderer.js → _draw[Char]()
+2. PlayerRenderer.js → _draw [Char]()
 3. [Char]Player.js → update()
 
 See [Animation Guide](https://github.com/[username]/MTC-Game/wiki/Animation-Guide)
