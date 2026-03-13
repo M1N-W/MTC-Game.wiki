@@ -1,7 +1,3 @@
-# 🎯 Prompt Memory Reference (สำหรับ AI ตัวใหม่)
-
-## Project Context
-🎮 MTC The Game — Top-down 2D Wave Survival Shooter
 # 📚 PROMPT_MEMORY.md — ที่เก็บ Prompt สำคัญของ MTC Game
 
 **วัตถุประสงค์:** เก็บคำสั่ง prompt, context, และ memory ที่สำคัญต่อโปรเจคต์  
