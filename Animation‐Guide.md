@@ -1,7 +1,3 @@
-# 🎨 Animation & Position Editing Guide
-
-เมื่อต้องแก้ animation ของตัวละครใดๆ:
-
 # 🎨 ชี้จุดแก้ไข: Animation, ตำแหน่ง, ท่าถืออาวุธ ใน PlayerRenderer.js
 
 ## 📚 บทนำ
