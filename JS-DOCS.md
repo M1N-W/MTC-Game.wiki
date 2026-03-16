@@ -1,16 +1,21 @@
-This project uses module-level JSDoc headers on every JS file, designed specifically for AI navigation.
+Establish and enforce a project-wide convention that every JavaScript file must open with a single, self-contained JSDoc header whose sole purpose is to accelerate AI-assisted navigation and maintenance.  
+The header must be composed of exactly three contiguous sections inside one `/** … */` block:
 
-Each header combines three things:
-1. JSDoc block (/** ... */) — standard JS documentation
-2. Table of Contents with L.N line references — allows grep-based navigation without reading the full file
-3. Architecture notes + ⚠️ pitfall warnings — documents cross-file dependencies not visible from code alone
+1. Standard JSDoc `@module`, `@fileoverview`, and key `@exports` tags that document the file’s public API.  
+2. A “Table of Contents” subsection that lists every top-level symbol, class, or function on its own line, prefixed with `L.<line-number>` (e.g., `L.42  class Router`).  
+3. An “Architecture & Pitfalls” subsection that contains:  
+   - Load-order dependencies (e.g., “must load after `config.js`”).  
+   - `window.*` or global assignments produced by this file.  
+   - ⚠️ items: only concrete pitfalls observed during real debugging sessions—no speculative warnings.  
 
-To navigate: grep -n "L\." on any file to jump directly to the target line.
+Navigation contract:  
+Running `grep -n ‘L\.’ <file>` anywhere in the repo must return every TOC entry with its exact line number, allowing an AI or human to jump straight to the definition without opening the file.
 
-When writing or updating a header:
-- Read the actual file first — never guess line numbers
-- List only ⚠️ pitfalls discovered from real sessions
-- Note load order dependencies and window.* exports
-- Output a targeted str_replace only — never rewrite the whole header unless the file structure changed substantially
+Header authoring rules:  
+- Open the real file, parse its AST or structure, and record the actual line numbers—never estimate.  
+- Add or remove TOC lines only when symbols are added, deleted, or moved.  
+- Add a ⚠️ pitfall only after reproducing the issue; remove it once the underlying code is fixed.  
+- When the file changes, emit a minimal `str_replace` patch that updates only the affected TOC lines and pitfall notes—never regenerate the entire header unless the symbol count or line order has shifted by more than 20 lines.  
 
-Maintenance rule: update a header only when the file itself changed (new class, moved function, new pitfall, integration point changed, line count shifted >20 lines). Do not re-scan headers proactively.
+Maintenance policy:  
+Update the header exclusively in the same commit that alters the file’s logic (new class, relocated function, new pitfall, changed integration point, or cumulative line shift >20). Do not schedule periodic header reviews or bulk refreshes.
