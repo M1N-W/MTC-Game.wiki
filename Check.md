@@ -1,11 +1,7 @@
-Check whether PROJECT_OVERVIEW.md and SKILL.md (mtc-game-conventions) still reflect the current codebase. If any section is out of date, update it.
+Perform a comprehensive audit of the documentation files PROJECT_OVERVIEW.md and SKILL.md (mtc-game-conventions) to verify their accuracy against the current codebase structure and implementation. For each file, systematically compare every section against the actual code, identifying discrepancies in architectural descriptions, class relationships, system behaviors, and cross-module interactions.
 
-When updating SKILL.md, target only architectural patterns — not config values, numeric stats, or feature lists that change frequently. The goal is a skill file that stays stable across game updates and does not require constant maintenance.
+When updating SKILL.md, focus exclusively on documenting timeless architectural patterns that provide long-term value: the class hierarchy and inheritance chains, the strict separation between update() and draw() methods, the initialization and load order of core systems, and critical invariants such as _tickShared() always executing first and the prohibition of state modifications within draw() calls. Explicitly exclude any configuration values, numeric statistics, feature lists, or balance parameters that frequently change, ensuring the skill file remains stable across game updates without requiring ongoing maintenance.
 
-Also check mtc-rendering.skill for anything related to rendering. Use the skill-creator skill to evaluate and improve it if needed.
+Additionally, examine mtc-rendering.skill to assess its coverage of rendering-related architectural patterns, including the rendering pipeline structure, batching strategies, resource management approaches, and frame lifecycle management. Utilize the skill-creator skill to evaluate the completeness and accuracy of this rendering documentation, identifying gaps in structural patterns or missing cross-file dependencies that are not apparent from the code alone.
 
-The ideal skill captures:
-- Structural patterns (class hierarchy, update/draw separation, load order)
-- Invariants that must never change (e.g. _tickShared() first, no state in draw())
-- Cross-file dependencies that are invisible from code alone
-Not: cooldown values, damage numbers, or any stat tied to BALANCE / config.js
+The updated documentation must capture: the complete class hierarchy showing inheritance relationships and interface implementations, the architectural constraint that update logic must remain separate from rendering logic with no state mutations allowed in draw methods, the precise load order of initialization sequences and dependency chains, and hidden cross-file dependencies such as shared state managers, event systems, or resource pools that create implicit coupling between modules. Ensure the final deliverables exclude any references to cooldown values, damage numbers, or statistics tied to BALANCE/config.js files.
