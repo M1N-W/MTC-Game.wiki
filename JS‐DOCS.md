@@ -19,3 +19,21 @@ Header authoring rules:
 
 Maintenance policy:  
 Update the header exclusively in the same commit that alters the file’s logic (new class, relocated function, new pitfall, changed integration point, or cumulative line shift >20). Do not schedule periodic header reviews or bulk refreshes.
+## 📋 JSDoc Template
+```javascript
+/**
+ * Description สั้นๆ ของ function/class
+ * * @param {Type} paramName - Description
+ * @returns {Type} Description
+ * @throws {ErrorType} When/why it throws
+ * @example
+ * // Code example
+ * const result = functionName(arg);
+ */
+ 
+/**
+ * Class description
+ * * @class
+ * @extends ParentClass
+ * @property {Type} propertyName - Description
+ */
